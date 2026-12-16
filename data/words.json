@@ -1,0 +1,213 @@
+{
+  "elementos": {
+    "ignis": { "tipo": "fuego", "dano_base": 10, "mp": 3, "nivel_minimo": 1, "desc": "Invoca llamas básicas. Causa quemadura.", "estado": "quemadura" },
+    "gelum": { "tipo": "hielo", "dano_base": 9, "mp": 3, "nivel_minimo": 1, "desc": "Proyectil de escarcha. Congela.", "estado": "congelado" },
+    "fulgor": { "tipo": "rayo", "dano_base": 12, "mp": 4, "nivel_minimo": 1, "desc": "Descarga eléctrica. Ignora 30% defensa.", "penetracion": 30 },
+    "terra": { "tipo": "tierra", "dano_base": 9, "mp": 3, "nivel_minimo": 1, "desc": "Golpe de roca. Aumenta defensa 20%.", "buff_defensa": 20 },
+    "sano": { "tipo": "curacion", "dano_base": 0, "mp": 5, "nivel_minimo": 1, "desc": "Cura 15-25 HP.", "cura_min": 15, "cura_max": 25 },
+    "ventus": { "tipo": "aire", "dano_base": 7, "mp": 3, "nivel_minimo": 2, "desc": "Ráfaga de viento. Aumenta velocidad +3.", "buff_velocidad": 3 },
+    "umbra": { "tipo": "oscuridad", "dano_base": 14, "mp": 5, "nivel_minimo": 3, "desc": "Sombras que drenan vida. Roba 30% del daño.", "robo_vida": 30 },
+    "lux": { "tipo": "luz", "dano_base": 11, "mp": 4, "nivel_minimo": 3, "desc": "Destello cegador. Reduce precisión.", "estado": "cegado" },
+    "nex": { "tipo": "muerte", "dano_base": 25, "mp": 20, "nivel_minimo": 8, "mp_minimo": 60, "costo_adicional": {"hp": 20, "estado": {"nombre": "debilitado", "duracion": 4}}, "desc": "Toque de muerte. Daño masivo, pero te debilita." },
+    "mors": { "tipo": "muerte", "dano_base": 40, "mp": 30, "nivel_minimo": 11, "mp_minimo": 100, "costo_adicional": {"hp": 40, "estado": {"nombre": "fragil", "duracion": 6}}, "desc": "Poder mortal absoluto. Daño extremo a costa de tu vitalidad." },
+    "aeternus": { "tipo": "tiempo", "dano_base": 0, "mp": 15, "nivel_minimo": 10, "desc": "Palabra del tiempo. Extiende la duración de todos los buffs activos en +2 turnos." }
+  },
+  "modificadores": {
+    "fortis": { "potencia_mult": 1.5, "mp_extra": 2, "nivel_minimo": 1, "desc": "Aumenta poder 50% (daño, curación, infusión o invocación)." },
+    "maximus": { "potencia_mult": 2.0, "mp_extra": 5, "nivel_minimo": 2, "desc": "Duplica daño, curación, infusión o invocación." },
+    "velox": { "velocidad_extra": 2, "mp_extra": 1, "nivel_minimo": 2, "desc": "+2 velocidad este turno." },
+    "tardus": { "velocidad_extra": -2, "mp_extra": -1, "nivel_minimo": 2, "desc": "Más lento, ahorra MP." },
+    "omnis": { "alcance": "todos", "mp_extra": 4, "nivel_minimo": 3, "desc": "Afecta a todos los objetivos del bando correspondiente." },
+    "cito": { "velocidad_extra": 3, "mp_extra": 2, "nivel_minimo": 3, "desc": "+3 velocidad." },
+    "potente": { "potencia_mult": 1.8, "mp_extra": 3, "nivel_minimo": 3, "desc": "80% más daño, curación, infusión o invocación." },
+    "gratis": { "mp_extra": -10, "potencia_mult": 0.5, "nivel_minimo": 4, "desc": "Casi sin coste, débil." },
+    "dual": { "dual": true, "mp_extra": 6, "nivel_minimo": 5, "desc": "Combina dos elementos." },
+    "persistente": { "duracion_extra": 2, "mp_extra": 3, "nivel_minimo": 4, "desc": "Aumenta duración de estados, escudos, muros, infusiones e invocaciones en 2 turnos." },
+    "centi": { "infusion": true, "mp_extra": 2, "nivel_minimo": 2, "desc": "Infunde tu arma con el elemento del cántico." },
+    "sumos": { "invocacion": true, "mp_extra": 5, "nivel_minimo": 4, "desc": "Activa la invocación." },
+    "letalis": {
+      "potencia_mult": 3.0,
+      "penetracion_extra": 100,
+      "robo_vida": 100,
+      "mp_extra": 30,
+      "mp_minimo": 80,
+      "costo_adicional": {"hp": 30, "estado": {"nombre": "maldicion", "duracion": 5}},
+      "nivel_minimo": 8,
+      "desc": "Poder letal: multiplica daño x3, penetra toda defensa, roba toda la vida, pero cuesta 30 HP y maldice por 5 turnos."
+    },
+    "perditio": {
+      "potencia_mult": 4.0,
+      "penetracion_extra": 100,
+      "robo_vida": 100,
+      "mp_extra": 50,
+      "mp_minimo": 150,
+      "costo_adicional": {"hp": 60, "estado": {"nombre": "perdicion", "duracion": 10}},
+      "nivel_minimo": 12,
+      "desc": "Aniquilación total: multiplica daño x4, penetra toda defensa, roba toda la vida."
+    },
+    "deus": {
+      "potencia_mult": 2.5,
+      "penetracion_extra": 50,
+      "robo_vida": 50,
+      "mp_extra": 0,
+      "costo_adicional": {"mp_total": true, "estado": {"nombre": "bendecido", "duracion": 3}},
+      "mp_minimo": 100,
+      "nivel_minimo": 9,
+      "desc": "Poder divino: multiplica daño/curación/infusión x2.5, penetra 50% defensa, roba 50% vida. Elimina efectos adversos. Te deja sin MP."
+    },
+    "poli": { "poli": true, "mp_extra": 0, "nivel_minimo": 5, "desc": "Permite seleccionar de 2 a 4 objetivos." },
+    "tempus": { "tiempo": true, "mp_extra": 12, "nivel_minimo": 8, "desc": "Manipula el tiempo: otorga un turno extra (si es apoyo) o congela a un enemigo 2 turnos (si es daño)." },
+    "sacro": { "sagrado": true, "mp_extra": 6, "nivel_minimo": 7, "desc": "Añade daño sagrado (ignora resistencias oscuras) y cura al lanzador un 20% del daño." },
+    "caos": { "caotico": true, "mp_extra": 8, "nivel_minimo": 7, "desc": "Efecto caótico: puede multiplicar el daño x3 o reducir la defensa del enemigo a 0." },
+    "novus": { "renovacion": true, "mp_extra": 7, "nivel_minimo": 6, "desc": "Renueva la duración de todos los buffs activos del objetivo en +2 turnos." }
+  },
+  "formas": {
+    "globo": { "area": true, "mp_extra": 2, "nivel_minimo": 2, "desc": "Explosión en área." },
+    "sagitta": { "penetrante": 50, "mp_extra": 1, "nivel_minimo": 2, "desc": "Atraviesa defensas (ignora 50%)." },
+    "clipeus": {
+      "defensa": true,
+      "mp_extra": 3,
+      "nivel_minimo": 2,
+      "desc": "Genera un escudo que aumenta defensa y resistencia al elemento."
+    },
+    "corona": { "area": true, "mp_extra": 5, "nivel_minimo": 3, "desc": "Tormenta alrededor. Daño a todos y te protege un 10%." },
+    "annulus": { "anillo": true, "mp_extra": 4, "nivel_minimo": 4, "desc": "Crea un anillo que daña enemigos y te cura." },
+    "murum": { "muro": true, "mp_extra": 6, "nivel_minimo": 5, "desc": "Levanta un muro que reduce daño entrante 30% durante 3 turnos." },
+    "exitium": {
+      "area": true,
+      "potencia_mult": 2.0,
+      "penetrante": 100,
+      "mp_extra": 25,
+      "mp_minimo": 70,
+      "costo_adicional": {"hp_porcentaje": 50, "estado": {"nombre": "fragil", "duracion": 5}},
+      "nivel_minimo": 9,
+      "desc": "Forma de aniquilación: multiplica daño x2, penetra toda defensa, área."
+    },
+    "finalis": {
+      "potencia_mult": 4.0,
+      "penetrante": 100,
+      "mp_extra": 50,
+      "mp_minimo": 100,
+      "costo_adicional": {"hp_porcentaje": 50, "estado": {"nombre": "debilitado", "duracion": 5}},
+      "nivel_minimo": 9,
+      "desc": "Forma del final: multiplica daño x4, penetra toda defensa."
+    },
+    "stellam": { "estelar": true, "mp_extra": 15, "nivel_minimo": 8, "desc": "Poder estelar: daño masivo a todos los enemigos y cura a todos los aliados." },
+    "tempestas": { "tormenta": true, "mp_extra": 12, "nivel_minimo": 7, "desc": "Tormenta elemental: causa daño de fuego, hielo y rayo a todos los enemigos." },
+    "sanctum": { "santuario": true, "mp_extra": 14, "nivel_minimo": 7, "desc": "Crea un área sagrada que cura aliados cada turno durante 3 turnos." },
+    "abyssus": { "abismo": true, "mp_extra": 18, "nivel_minimo": 9, "desc": "Abre un abismo que drena vida de enemigos y otorga escudo al lanzador." },
+    "invocare": { "invocacion_normal": true, "mp_extra": 0, "nivel_minimo": 4, "desc": "Invoca un familiar elemental básico." },
+    "potens": { "invocacion_potente": true, "mp_extra": 5, "nivel_minimo": 6, "desc": "Invoca una criatura poderosa." },
+    "specialis": { "invocacion_especial": true, "mp_extra": 10, "nivel_minimo": 8, "desc": "Invoca una entidad única con habilidades especiales." }
+  },
+  "orden_importa": true,
+  "combinaciones": {
+    "ignis gelum": { "nombre": "Vapor", "tipo": "agua", "dano_base": 12, "mp": 7, "nivel_minimo": 4, "desc": "Vapor escaldante." },
+    "fulgor terra": { "nombre": "Magnetismo", "tipo": "rayo", "dano_base": 15, "mp": 8, "nivel_minimo": 5, "desc": "Aturde al enemigo." },
+    "umbra lux": { "nombre": "Crepúsculo", "tipo": "luz", "dano_base": 18, "mp": 9, "nivel_minimo": 6, "desc": "Roba vida y cura aliados." },
+    "nex letalis exitium": {
+      "nombre": "Último Suspiro",
+      "tipo": "muerte",
+      "dano_base": 9999,
+      "mp": 50,
+      "nivel_minimo": 10,
+      "mp_minimo": 150,
+      "costo_adicional": {"hp": 50, "estado": {"nombre": "maldicion_permanente", "duracion": 999}},
+      "desc": "Aniquila cualquier ser vivo. Muerte instantánea."
+    }
+  },
+  "combinaciones_especiales": {
+    "lux sacro sanctum": {
+      "tipo": "apoyo",
+      "efectos": [
+        {"tipo": "cura_porcentaje", "valor": 30, "objetivo": "aliados"},
+        {"tipo": "resistencia_todos", "valor": 30, "duracion": 3},
+        {"tipo": "penalizacion_mp_max", "valor": 20},
+        {"tipo": "no_cantico_next_turn", "duracion": 1}
+      ],
+      "mp_cost": 55,
+      "costo_adicional": {"estado": {"nombre": "sagrado", "duracion": 3}, "hp_max_porcentaje": 30},
+      "desc": "Curación sagrada en área y resistencia elemental."
+    },
+    "deus sacro finalis": {
+      "tipo": "apoyo",
+      "efectos": [
+        {"tipo": "dano_todos", "dano_base": 40, "tipo_elemento": "luz"},
+        {"tipo": "cura_porcentaje", "valor": 40, "objetivo": "aliados"},
+        {"tipo": "resistencia_todos", "valor": 10, "duracion": 5},
+        {"tipo": "penalizacion_mp_max", "valor": 50},
+        {"tipo": "no_cantico_next_turn", "duracion": 1},
+        {"tipo": "inmortalidad", "duracion": 2}
+      ],
+      "mp_cost": 70,
+      "costo_adicional": {"estado": {"nombre": "bendecido", "duracion": 3}, "hp_max_porcentaje": 40},
+      "desc": "Curación sagrada en área y resistencia elemental, inmortalidad y daño de luz en area."
+    },
+    "umbra perditio caos finalis": {
+      "tipo": "daño",
+      "efectos": [
+        {"tipo": "dano_todos", "dano_base": 40, "tipo_elemento": "oscuridad"},
+        {"tipo": "penalizacion_mp_max", "valor": 50},
+        {"tipo": "no_cantico_next_turn", "duracion": 1},
+        {"tipo": "invocacion", "invocacion": "umbra_specialis"}
+      ],
+      "mp_cost": 70,
+      "costo_adicional": {"estado": {"nombre": "bendecido", "duracion": 3}, "hp_max_porcentaje": 40},
+      "desc": "Curación sagrada en área y resistencia elemental, inmortalidad y daño de luz en area."
+    },
+    "terra caelum murum": {
+      "tipo": "defensa",
+      "efectos": [
+        {"tipo": "muro_equipo", "reduccion": 40, "duracion": 3},
+        {"tipo": "buff_defensa_equipo", "valor": 30, "duracion": 3}
+      ],
+      "costo_adicional": {"mp_porcentaje": 20, "hp_porcentaje": 10},
+      "mp_cost": 45,
+      "desc": "Escudo protector para todo el equipo."
+    },
+    "ignis gelum corona": {
+      "tipo": "daño",
+      "efectos": [
+        {"tipo": "dano_todos", "dano_base": 25, "tipo_elemento": "fuego"},
+        {"tipo": "dano_todos", "dano_base": 25, "tipo_elemento": "hielo"},
+        {"tipo": "escudo_absorbente", "porcentaje_daño": 100, "duracion": 2}
+      ],
+      "costo_adicional": {"estado": {"nombre": "congelado", "duracion": 1}},
+      "mp_cost": 50,
+      "desc": "Tormenta elemental de fuego y hielo."
+    },
+    "umbra lux annulus specialis": {
+      "tipo": "invocacion",
+      "invocacion": "Espectro_Radiante",
+      "efectos": [
+        {"tipo": "dano_todos", "dano_base": 30, "tipo_elemento": "oscuridad"},
+        {"tipo": "cura_aliados", "cura_base": 20}
+      ],
+      "costo_adicional": {"mp_max_porcentaje": 30, "estado": {"nombre": "maldicion", "duracion": 5}},
+      "mp_cost": 75,
+      "desc": "Invoca un espectro radiante."
+    },
+    "sano omnis deus stellam": {
+      "tipo": "apoyo",
+      "efectos": [
+        {"tipo": "cura_total", "objetivo": "aliados"},
+        {"tipo": "recuperar_mp_total", "objetivo": "aliados"},
+        {"tipo": "invocacion", "invocacion": "Angel_Menor"}
+      ],
+      "costo_adicional": {"mp_total": true, "estado": {"nombre": "fragil", "duracion": 3}},
+      "mp_cost": 110,
+      "desc": "Curación y recuperación total de MP para todos."
+    },
+    "perditio deus sanctum": {
+      "tipo": "invocacion",
+      "invocacion": "Angel_Caido",
+      "efectos": [
+        {"tipo": "dano_todos", "dano_base": 50, "tipo_elemento": "muerte"},
+        {"tipo": "cura_porcentaje", "valor": 30, "objetivo": "aliados"}
+      ],
+      "costo_adicional": {"hp_porcentaje": 50, "mp_max_porcentaje": 30, "estado": {"nombre": "maldicion_permanente", "duracion": 999}},
+      "mp_cost": 100,
+      "desc": "Invoca un Ángel Caído."
+    }
+  }
+}

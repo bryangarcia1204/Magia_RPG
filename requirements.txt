@@ -1,0 +1,10 @@
+# Dependencias del proyecto
+# Generado automáticamente por Compilador Profesional
+
+# Core
+# Añade aquí tus dependencias
+
+# Development
+pytest>=7.0.0
+black>=22.0.0
+ruff>=0.1.0

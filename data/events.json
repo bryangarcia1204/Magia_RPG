@@ -1,0 +1,538 @@
+{
+  "pasear": [
+    {
+      "rareza": "normal",
+      "texto": "Encuentras a un esqueleto guerrero que te pide ayuda para vengar a su rey caído. Si lo ayudas, se unirá a ti permanentemente.",
+      "tipo": "mision",
+      "objetivo": "ayudar_esqueleto",
+      "evento_especial": {
+        "texto": "El esqueleto te guía a una tumba. Derrota a los guardianes para honrar al rey.",
+        "combate": {"enemigos": ["esqueleto_guardián", "esqueleto_guardián"]}
+      },
+      "recompensa": {"aliado_permanente": "esqueleto_heroe", "exp": 50},
+      "dialogo": "El esqueleto se arrodilla. 'Te serviré para siempre, maestro.'",
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "Un fénix herido cae del cielo. Si lo curas, se unirá a ti.",
+      "tipo": "decision",
+      "evento_obligatorio": {
+        "tipo": "dialogo_con_decision",
+        "texto": "El fénix te mira con ojos suplicantes. ¿Qué haces?",
+        "opciones": [
+          {"texto": "Usar 'sano' para curarlo", "efecto": "aliado_permanente", "aliado": "fenix", "resultado": "El fénix se recupera y se une a tu equipo. ¡Has ganado un poderoso aliado!"},
+          {"texto": "Ignorarlo", "efecto": "nada", "resultado": "El fénix muere. Una oportunidad perdida."}
+        ]
+      },
+      "canon": false
+    },
+    {
+      "rareza": "normal",
+      "texto": "Encuentras a una estudiante llorando. Ha perdido su grimorio familiar. La ayudas a buscarlo.",
+      "tipo": "mision",
+      "subeventos": [
+        {"lugar": "biblioteca", "texto": "No está aquí. Prueba en el jardín."},
+        {"lugar": "jardín", "texto": "¡Lo encontraste! La chica te regala una poción de MP."}
+      ],
+      "efecto": {"mp_pocion": 1},
+      "dialogo": "¡Gracias, héroe!",
+      "canon": false
+    },
+    {
+      "rareza": "normal",
+      "texto": "Un profesor te pide que lleves un mensaje a la aldea vecina.",
+      "tipo": "mision",
+      "objetivo": "llegar_aldea",
+      "evento_especial": {
+        "rareza": "extraño",
+        "texto": "En el camino, unos bandidos te atacan.",
+        "combate": {"enemigos": ["esqueleto_guardián"]}
+      },
+      "recompensa": {"exp": 30, "oro": 50}
+    },
+    {
+      "rareza": "normal",
+      "texto": "Dos profesores discuten sobre teoría mágica. Escuchas la palabra 'annulus' y la anotas mentalmente.",
+      "efecto": {"palabra_desconocida": "annulus", "requiere_nivel": 4},
+      "canon": false
+    },
+    {
+      "rareza": "normal",
+      "texto": "Un gato negro te sigue hasta la biblioteca. De repente habla: 'Busca la piedra filosofal en la Cripta Olvidada'.",
+      "efecto": {"revelacion": "piedra_filosofal"},
+      "dialogo": "El gato desaparece en una nube de humo.",
+      "canon": false
+    },
+    {
+      "rareza": "normal",
+      "texto": "Una estatua de un mago antiguo cobra vida y te da un acertijo: '¿Qué palabra acelera el tiempo?'",
+      "dialogo": "Respuesta correcta: 'velox'.",
+      "efecto": {"comprension": 0.2, "palabra_desconocida": "cito", "requiere_nivel": 3},
+      "canon": false
+    },
+    {
+      "rareza": "normal",
+      "texto": "Encuentras una pluma brillante en el suelo. Pertenece a un fénix.",
+      "efecto": {"objeto": "pluma_fenix"},
+      "dialogo": "La pluma emite calor. Podría ser útil para una invocación.",
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "En la biblioteca prohibida, encuentras un grimorio antiguo. Una página habla de 'nex', la palabra que aniquila.",
+      "efecto": {"palabra_desconocida": "nex", "requiere_nivel": 10, "requiere_mp": 50},
+      "dialogo": "El libro susurra: 'El poder exige sacrificio.'",
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "Un anciano errante te ofrece enseñarte el modificador 'letalis' a cambio de un favor. Le ayudas a encontrar su bastón.",
+      "efecto": {"palabra_desconocida": "letalis", "requiere_nivel": 8, "requiere_mp": 60},
+      "dialogo": "El anciano desaparece. 'Usa este poder con sabiduría.'",
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "En el jardín, una estatua cobra vida y te reta a un duelo de ingenio. Si respondes correctamente, te enseña 'cito'.",
+      "dialogo": "Pregunta: '¿Qué modificador aumenta la velocidad en 3?'",
+      "efecto": {"palabra_desconocida": "cito", "requiere_nivel": 3},
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "Un espectro te susurra la palabra 'mors'. Sientes un escalofrío mortal.",
+      "efecto": {"palabra_desconocida": "mors", "requiere_nivel": 11, "requiere_mp": 100},
+      "dialogo": "El espectro ríe y se desvanece.",
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "Un espejo mágico te muestra un futuro donde Kael muere. Puedes intentar cambiarlo.",
+      "efecto": {"comprension": 0.5, "revelacion": "muerte_kael"},
+      "dialogo": "El espejo se quiebra. 'El futuro no está escrito.'",
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "Un anciano te entrega una gema roja. 'Úsala para invocar a un fénix.'",
+      "efecto": {"objeto": "gema_fenix"},
+      "dialogo": "La gema brilla con intensidad.",
+      "canon": false
+    },
+    {
+      "rareza": "canon",
+      "texto": "Durante una tormenta mágica, ves runas de 'exitium' brillar en el cielo. Una voz te susurra: 'Sólo los que han visto la verdad pueden usar esta forma'.",
+      "efecto": {"palabra_desconocida": "exitium", "requiere_nivel": 10, "requiere_mp": 80, "requiere_comprension": 5},
+      "dialogo": "La tormenta se calma. Sientes que algo ha cambiado en ti.",
+      "canon": true
+    },
+    {
+      "rareza": "canon",
+      "texto": "Te encuentras con Lyra en la fuente. Te cuenta que Kael solía ser alegre antes de la guerra. 'Ayúdalo a sanar, por favor.'",
+      "efecto": {"comprension": 0.5, "revelacion": "lyra_consejo"},
+      "dialogo": "Lyra sonríe con tristeza. 'Él confía en ti.'",
+      "canon": true
+    },
+    {
+      "rareza": "canon",
+      "texto": "Una estatua de un ángel caído cobra vida. Te desafía: 'Demuestra tu valía o te condenaré.'",
+      "tipo": "combate",
+      "enemigo": "angel_caido",
+      "recompensa": {"palabra": "sacro", "exp": 100},
+      "dialogo_al_ganar": "El ángel se arrodilla. 'Eres digno. Toma mi palabra.'"
+    },
+    {
+      "rareza": "canon",
+      "texto": "Encuentras una carta oculta en la habitación de Kael. Habla de una 'Orden del Silencio' que planea invocar a Mors.",
+      "efecto": {"revelacion": "orden_silencio", "comprension": 0.5},
+      "dialogo": "La carta arde al leerla. Alguien no quiere que se sepa la verdad.",
+      "canon": true
+    },
+    {
+      "rareza": "canon",
+      "texto": "Un niño te pide que le enseñes magia. Le enseñas 'ignis' y te da una piedra de maná.",
+      "efecto": {"objeto": "piedra_mana", "comprension": 0.2},
+      "dialogo": "El niño sonríe. '¡Gracias, maestro!'",
+      "canon": false
+    },
+    {
+      "rareza": "normal",
+      "texto": "Una hada te ofrece un trato: 'Dame una palabra a cambio de una poción poderosa.'",
+      "opciones": [
+        {"texto": "Dar 'fortis'", "efecto": "pocion_fuerza", "resultado": "Recibes una poción que duplica tu daño por un combate."},
+        {"texto": "Dar 'velox'", "efecto": "pocion_velocidad", "resultado": "Recibes una poción que aumenta tu velocidad por 5 turnos."},
+        {"texto": "Negarse", "efecto": "nada", "resultado": "La hada se enfada y te maldice con '-1 velocidad'."}
+      ],
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "Un libro cae del estante. Al abrirlo, una runa te quema la mano, pero aprendes 'perditio'.",
+      "efecto": {"palabra_desconocida": "perditio", "requiere_nivel": 12, "requiere_mp": 150},
+      "dialogo": "El libro se desintegra. 'El poder tiene un precio.'",
+      "canon": false
+    },
+    {
+      "rareza": "extraño",
+      "texto": "Una voz en tu cabeza te dice: 'Tempus fugit. Aeternus manet.' Aprendes 'aeternus' y 'tempus'.",
+      "efecto": {"palabra_desconocida": "aeternus", "requiere_nivel": 10, "palabra_desconocida2": "tempus", "requiere_nivel2": 9},
+      "dialogo": "La voz se desvanece. 'Úsalas con sabiduría.'",
+      "canon": false
+    },
+    {
+      "rareza": "canon",
+      "texto": "Kael te confiesa que tuvo un sueño donde morías. Te pide que prometas ser fuerte.",
+      "efecto": {"comprension": 0.3},
+      "dialogo": "Le das tu palabra. Su mirada se vuelve más cálida.",
+      "canon": true
+    },
+    {
+      "rareza": "normal",
+      "texto": "Un vendedor ambulante te ofrece un mapa del tesoro por 100 monedas.",
+      "opciones": [
+        {"texto": "Comprar", "efecto": "objeto_mapa", "resultado": "El mapa marca una X en la Cripta Olvidada."},
+        {"texto": "Rechazar", "efecto": "nada", "resultado": "El vendedor se encoge de hombros."}
+      ]
+    },
+    {
+      "rareza": "extraño",
+      "texto": "Una tormenta de rayos mágicos te alcanza. Aprendes 'fulgor' si no lo sabías.",
+      "efecto": {"palabra_desconocida": "fulgor", "requiere_nivel": 1},
+      "dialogo": "El rayo te electrocuta, pero sobrevives.",
+      "canon": false
+    },
+    {
+      "rareza": "normal",
+      "texto": "Encuentras una pluma de cuervo. Al tocarla, escuchas un susurro: 'Umbra te observa.'",
+      "efecto": {"comprension": 0.1},
+      "dialogo": "La pluma se convierte en cenizas.",
+      "canon": false
+    }
+  ],
+  "aventura": [
+    {
+      "nombre": "Templo del Arcángel",
+      "descripcion": "Un templo sagrado donde se dice que el arcángel Miguel desafía a los mortales.",
+      "enemigos": ["angel_caido", "mago_enmascarado"],
+      "requisito_nivel": 10,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "El arcángel Miguel aparece frente a ti. 'Demuestra tu valía o muere.'",
+        "tipo": "combate",
+        "enemigo": "arcangel_miguel_jefe",
+        "recompensa": {"palabra": ["sacro", "caos"], "invocacion": "Arcángel Miguel", "exp": 500},
+        "dialogo_al_ganar": "Miguel se arrodilla. 'Eres digno. Toma mi poder. Ahora puedes invocarme con 'sacro caos specialis'."
+      },
+      "exp_bonus": 100
+    },
+    {
+      "nombre": "Cámara del Tiempo",
+      "descripcion": "Un lugar donde el tiempo se distorsiona. Cronos te espera.",
+      "enemigos": ["espectro_muerte", "invocador_alma"],
+      "requisito_nivel": 12,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Cronos aparece. 'Has llegado lejos. Si me vences, te daré el secreto del tiempo.'",
+        "tipo": "combate",
+        "enemigo": "cronos_jefe",
+        "recompensa": {"palabra": ["aeternus", "tempus"], "exp": 600},
+        "dialogo_al_ganar": "Cronos asiente. 'Toma 'aeternus' y 'tempus'. Úsalos para dominar el flujo del tiempo.'"
+      },
+      "exp_bonus": 120
+    },
+    {
+      "nombre": "Bosque de los Susurros",
+      "descripcion": "Un bosque donde los árboles hablan y los susurros revelan secretos.",
+      "enemigos": ["slime_basico", "esqueleto_guardián", "mago_enmascarado"],
+      "evento_especial": {
+        "rareza": "extraño",
+        "texto": "Un árbol anciano te susurra una palabra olvidada: 'cito'",
+        "palabra": "cito",
+        "requiere_nivel": 3,
+        "dialogo": "El árbol se marchita tras enseñarte.",
+        "recompensa": {"exp": 20}
+      },
+      "exp_bonus": 10,
+      "misiones": [
+        {"nombre": "El árbol sabio", "objetivo": "responder_pregunta", "pregunta": "¿Qué palabra acelera el tiempo?", "respuesta": "velox", "recompensa": {"palabra": "cito"}}
+      ]
+    },
+    {
+      "nombre": "Cripta Olvidada",
+      "descripcion": "Una cripta llena de trampas, esqueletos y secretos oscuros.",
+      "enemigos": ["esqueleto_guardián", "mago_enmascarado", "espectro_muerte"],
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Una lápida tiene grabado: 'Aquí yace Radars, el general que murió por la paz'. Sientes que es el padre de Kael. Hay algo escrito en runas detrás de la lápida: 'deus'.",
+        "revelacion": "familia_kael",
+        "comprension": 1,
+        "palabra": "deus",
+        "requiere_nivel": 9,
+        "requiere_mp": 100,
+        "dialogo": "Una luz emerge de la tumba. 'Usa 'deus' para redimir a mi hijo.'",
+        "recompensa": {"exp": 50}
+      },
+      "exp_bonus": 20
+    },
+    {
+      "nombre": "Caverna de Cristal",
+      "descripcion": "Cristales mágicos que reflejan el futuro y distorsionan la realidad.",
+      "enemigos": ["golem_piedra", "demonio_sombras", "invocador_sombra"],
+      "evento_especial": {
+        "rareza": "extraño",
+        "texto": "Un cristal refleja tu futuro: ves a Kael sonriendo, algo que nunca había pasado. Ganas comprensión.",
+        "comprension": 0.5,
+        "dialogo": "El cristal se rompe. 'El destino no está escrito.'",
+        "recompensa": {"exp": 30}
+      },
+      "exp_bonus": 15
+    },
+    {
+      "nombre": "Ruinas del Silencio",
+      "descripcion": "Ruinas donde se dice que la palabra 'silencio' fue pronunciada por última vez.",
+      "enemigos": ["mago_enmascarado", "demonio_sombras", "espectro_muerte"],
+      "requisito_nivel": 8,
+      "requisito_comprension": 4,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "En el altar de las ruinas, una inscripción te muestra la combinación definitiva: 'nex letalis exitium'. Ahora sabes cómo conjurar el Último Suspiro.",
+        "palabra": ["nex", "letalis", "exitium"],
+        "exp_bonus": 50,
+        "dialogo": "El altar tiembla. 'El poder de la muerte es tuyo... pero pagarás.'",
+        "recompensa": {"exp": 100}
+      }
+    },
+    {
+      "nombre": "Monte de los Deseos",
+      "descripcion": "Una montaña donde los deseos se cumplen con sacrificios.",
+      "enemigos": ["golem_piedra", "mago_enmascarado", "demonio_sombras"],
+      "requisito_nivel": 6,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "En la cima, una hada te ofrece un deseo: '¿Más poder o saber la verdad sobre Kael?'",
+        "opciones": [
+          {"texto": "Poder", "efecto": "aprender_palabra", "palabra": "perditio", "resultado": "El hada te da un poder oscuro. Ganas 'perditio', pero Kael se distancia de ti."},
+          {"texto": "Verdad", "efecto": "comprension", "valor": 2, "revelacion": "verdad_kael", "resultado": "Kael te confiesa todo antes del examen final."}
+        ],
+        "recompensa": {"exp": 30}
+      },
+      "exp_bonus": 30
+    },
+    {
+      "nombre": "Templo del Tiempo",
+      "descripcion": "Un templo donde el tiempo fluye de forma extraña. Cada paso es un año.",
+      "enemigos": ["espectro_muerte", "invocador_sangre", "invocador_alma"],
+      "requisito_nivel": 10,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Un reloj de arena gigante se rompe y el tiempo se distorsiona. Aprendes 'aeternus tempus'.",
+        "palabra": ["aeternus", "tempus"],
+        "comprension": 1,
+        "dialogo": "El templo colapsa. Escapas justo a tiempo.",
+        "recompensa": {"exp": 60}
+      },
+      "exp_bonus": 60
+    },
+    {
+      "nombre": "El Caldero de la Bruja",
+      "descripcion": "Una choza donde una bruja vende pociones a cambio de palabras.",
+      "enemigos": [],
+      "evento_especial": {
+        "rareza": "extraño",
+        "texto": "La bruja te ofrece: 'Dame una palabra a cambio de una poción poderosa.'",
+        "opciones": [
+          {"texto": "Dar 'fortis'", "efecto": "objeto_pocion", "pocion": "pocion_fuerza", "resultado": "Recibes una poción que duplica tu daño por un combate."},
+          {"texto": "Dar 'velox'", "efecto": "objeto_pocion", "pocion": "pocion_velocidad", "resultado": "Recibes una poción que aumenta tu velocidad por 5 turnos."},
+          {"texto": "Negarse", "efecto": "nada", "resultado": "La bruja se enfada y te expulsa."}
+        ],
+        "recompensa": {"exp": 10}
+      }
+    },
+    {
+      "nombre": "Valle de los Caídos",
+      "descripcion": "Un valle donde yacen los restos de una batalla antigua.",
+      "enemigos": ["esqueleto_guardián", "espectro_muerte", "demonio_sombras"],
+      "requisito_nivel": 7,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Una armadura fantasma te desafía a un duelo. Si ganas, te enseña 'clipeus' mejorado.",
+        "tipo": "combate",
+        "enemigo": "espectro_muerte",
+        "recompensa": {"palabra": "murum", "exp": 80},
+        "dialogo": "La armadura se desvanece. 'Protege a los débiles.'"
+      },
+      "exp_bonus": 40
+    },
+    {
+      "nombre": "Biblioteca Infinita",
+      "descripcion": "Una biblioteca con libros que cambian de lugar cada vez que parpadeas.",
+      "enemigos": ["mago_enmascarado", "invocador_sombra"],
+      "requisito_nivel": 5,
+      "evento_especial": {
+        "rareza": "extraño",
+        "texto": "Un libro titulado 'La última palabra' te llama. Al abrirlo, aprendes 'finalis'.",
+        "palabra": "finalis",
+        "requiere_nivel": 9,
+        "requiere_mp": 70,
+        "dialogo": "El libro se cierra de golpe. 'No abuses de mí.'",
+        "recompensa": {"exp": 40}
+      },
+      "exp_bonus": 25
+    },
+    {
+      "nombre": "Pantano de los Lamentos",
+      "descripcion": "Un pantano donde las almas en pena gritan.",
+      "enemigos": ["demonio_sombras", "espectro_muerte", "invocador_alma"],
+      "requisito_nivel": 9,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Una voz te llama desde el agua: 'Libera mi alma'. Para hacerlo, debes derrotar al espíritu que la aprisiona.",
+        "tipo": "combate",
+        "enemigo": "invocador_alma",
+        "recompensa": {"exp": 90, "comprension": 0.5},
+        "dialogo": "El espíritu te agradece y desaparece."
+      },
+      "exp_bonus": 50
+    },
+    {
+      "nombre": "Desierto de los Olvidados",
+      "descripcion": "Un desierto donde el tiempo no pasa y las pirámides ocultan secretos.",
+      "enemigos": ["golem_piedra", "mago_enmascarado", "espectro_muerte"],
+      "requisito_nivel": 11,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Una pirámide se abre ante ti. Dentro, una inscripción habla de 'aeternus' y 'tempus'.",
+        "palabra": ["aeternus", "tempus"],
+        "requiere_nivel": 12,
+        "dialogo": "La pirámide se derrumba. Escapas con las palabras grabadas en tu mente.",
+        "recompensa": {"exp": 100}
+      },
+      "exp_bonus": 70
+    },
+    {
+      "nombre": "Ciudad Flotante",
+      "descripcion": "Una ciudad suspendida en el aire, gobernada por magos ancianos.",
+      "enemigos": ["mago_enmascarado", "invocador_sangre", "angel_caido"],
+      "requisito_nivel": 12,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "El anciano te ofrece un trato: 'Enséñame 'deus' y te daré 'sacro'.",
+        "opciones": [
+          {"texto": "Aceptar", "efecto": "intercambiar_palabra", "dar": "deus", "recibir": "sacro", "resultado": "Aprendes 'sacro', pero olvidas 'deus'."},
+          {"texto": "Rechazar", "efecto": "nada", "resultado": "El anciano te respeta y te da 'sacro' de todas formas."}
+        ],
+        "recompensa": {"exp": 80}
+      },
+      "exp_bonus": 80
+    },
+    {
+      "nombre": "Abismo del Caos",
+      "descripcion": "Un agujero negro en la realidad donde las leyes de la magia se rompen.",
+      "enemigos": ["espectro_muerte", "invocador_alma", "mors_encarnada"],
+      "requisito_nivel": 15,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Una entidad te susurra: 'Si quieres poder, enfréntate a tu mayor miedo.'",
+        "tipo": "combate",
+        "enemigo": "sombra_jugador",
+        "recompensa": {"palabra": "caos", "exp": 200},
+        "dialogo": "La sombra se disipa. 'Ahora eres más fuerte.'"
+      },
+      "exp_bonus": 150
+    },
+    {
+      "nombre": "Jardín del Edén",
+      "descripcion": "Un jardín paradisíaco donde crecen frutos que otorgan poder.",
+      "enemigos": ["angel_caido", "invocador_sangre"],
+      "requisito_nivel": 14,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Un árbol te ofrece un fruto dorado. Si lo comes, aprenderás 'stellam', pero perderás 10 HP máximos permanentemente.",
+        "opciones": [
+          {"texto": "Comer", "efecto": "aprender_palabra", "palabra": "stellam", "costo": {"hp_max": -10}, "resultado": "Aprendes 'stellam', pero tu salud se resiente."},
+          {"texto": "No comer", "efecto": "nada", "resultado": "El árbol se encoge. 'Sabia decisión.'"}
+        ],
+        "recompensa": {"exp": 60}
+      },
+      "exp_bonus": 60
+    },
+    {
+      "nombre": "Laberinto de Cristal",
+      "descripcion": "Un laberinto donde los espejos te muestran versiones alternativas de ti.",
+      "enemigos": ["sombra_jugador", "demonio_sombras"],
+      "requisito_nivel": 8,
+      "evento_especial": {
+        "rareza": "extraño",
+        "texto": "Un espejo te muestra cómo sería tu vida si nunca hubieras conocido la magia.",
+        "comprension": 0.5,
+        "dialogo": "Sales del espejo con lágrimas en los ojos.",
+        "recompensa": {"exp": 30}
+      },
+      "exp_bonus": 20
+    },
+    {
+      "nombre": "Catedral de la Luz",
+      "descripcion": "Una catedral sagrada donde se venera a 'Lux'.",
+      "enemigos": ["angel_caido", "mago_enmascarado"],
+      "requisito_nivel": 9,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Un monje te ofrece bendecir tu arma con 'sacro'.",
+        "opciones": [
+          {"texto": "Aceptar", "efecto": "mejorar_arma", "elemento": "sagrado", "dano_extra": 5, "resultado": "Tu arma ahora brilla con luz divina."},
+          {"texto": "Rechazar", "efecto": "nada", "resultado": "El monje asiente. 'La fe no se impone.'"}
+        ],
+        "recompensa": {"exp": 40}
+      },
+      "exp_bonus": 30
+    },
+    {
+      "nombre": "Santuario de la Noche",
+      "descripcion": "Un templo oscuro dedicado a 'Umbra'.",
+      "enemigos": ["demonio_sombras", "invocador_sombra"],
+      "requisito_nivel": 9,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Una sacerdotisa te ofrece un pacto de sangre: 'Dame 20 HP y te daré 'perditio'.",
+        "opciones": [
+          {"texto": "Aceptar", "efecto": "aprender_palabra", "palabra": "perditio", "costo": {"hp": -20}, "resultado": "Aprendes 'perditio', pero sientes un vacío en tu pecho."},
+          {"texto": "Rechazar", "efecto": "nada", "resultado": "La sacerdotisa desaparece entre las sombras."}
+        ],
+        "recompensa": {"exp": 50}
+      },
+      "exp_bonus": 40
+    },
+    {
+      "nombre": "Torre del Mago Loco",
+      "descripcion": "Una torre torcida donde un mago excéntrico experimenta con cánticos.",
+      "enemigos": ["mago_enmascarado", "invocador_sangre"],
+      "requisito_nivel": 7,
+      "evento_especial": {
+        "rareza": "extraño",
+        "texto": "El mago te ofrece un intercambio: 'Dame 'fortis' y te daré 'potente'.",
+        "opciones": [
+          {"texto": "Aceptar", "efecto": "intercambiar_palabra", "dar": "fortis", "recibir": "potente", "resultado": "Aprendes 'potente', pero olvidas 'fortis'."},
+          {"texto": "Rechazar", "efecto": "nada", "resultado": "El mago se encoge de hombros."}
+        ],
+        "recompensa": {"exp": 20}
+      },
+      "exp_bonus": 15
+    },
+    {
+      "nombre": "Cementerio de los Dioses",
+      "descripcion": "Un lugar donde yacen los restos de deidades olvidadas.",
+      "enemigos": ["mors_encarnada", "espectro_muerte", "invocador_alma"],
+      "requisito_nivel": 16,
+      "evento_especial": {
+        "rareza": "canon",
+        "texto": "Una voz grave resuena: 'Si quieres matar a un dios, primero debes convertirte en uno.'",
+        "tipo": "combate",
+        "enemigo": "mors_encarnada",
+        "recompensa": {"palabra": "divinus", "exp": 500},
+        "dialogo": "La diosa cae. 'Eres... imparable.'"
+      },
+      "exp_bonus": 300
+    }
+  ]
+}

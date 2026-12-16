@@ -1,0 +1,467 @@
+{
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo": "El despertar del aprendiz",
+      "prologo": {
+        "texto": "El viento azota las ventanas de la Academia Meridiana. Kael, tu profesor, tiene ojeras profundas. Enciende una vela con la punta de los dedos. 'ignis' susurra, y una llama danza.\n'La magia no es poder, es diálogo. Cada palabra negocia con la realidad. Hoy aprenderás la primera lección: el fuego.'\nSus ojos se pierden en la llama. 'Pero recuerda: una chispa puede incendiar un bosque entero.'",
+        "palabra_nueva": ["fortis"],
+        "revelacion": "Kael toca una cicatriz en su pecho. 'En la guerra, usé 'ignis maximus' sin control... una aldea entera desapareció. El poder sin control es una maldición.'"
+      },
+      "episodios": [
+        {
+          "nombre": "La chispa inicial",
+          "descripcion": "Kael te pide que enciendas una vela con 'ignis'. Es más difícil de lo que parece. La llama titila, amenazando con apagarse.",
+          "tipo": "mision",
+          "objetivo": "usar_cantico",
+          "cantico_requerido": "ignis",
+          "dialogo": "Kael observa tu intento. 'Concéntrate. La llama nace de la intención, no de la fuerza bruta.'",
+          "evento_obligatorio": {
+            "tipo": "dialogo_con_decision",
+            "texto": "La llama titila. ¿Qué haces?",
+            "opciones": [
+              {"texto": "Soplar suavemente", "efecto": "aprender_palabra_avanzada", "palabra": "velox", "resultado": "La llama crece más rápido. Kael sonríe: 'Velocidad... interesante. Será útil.'"},
+              {"texto": "Concentrarte más", "efecto": "aprender_palabra_avanzada", "palabra": "fortis", "resultado": "La llama estalla en una pequeña explosión. Kael asiente: 'Potencia, pero sin control es peligroso.'"}
+            ]
+          },
+          "eventos_libres": ["estudiar", "pasear", "entrenar"],
+          "recompensa": {"exp": 20, "objeto": "pocion_mp"}
+        },
+        {
+          "nombre": "El duelo de principiantes",
+          "descripcion": "Una estudiante arrogante te reta a un duelo amistoso. Usa 'ignis fortis' para impresionarla.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate",
+            "enemigo_id": "estudiante_fuego",
+            "dialogo_inicio": "La chica ríe. '¿Crees que puedes conmigo? ¡Demuéstralo!'",
+            "dialogo_victoria": "La chica se rinde. 'Está bien, eres fuerte. Toma esto como recompensa.'"
+          },
+          "eventos_libres": ["estudiar", "pasear", "entrenar"],
+          "recompensa": {"exp": 30, "palabra": "ventus"}
+        },
+        {
+          "nombre": "La biblioteca de los susurros",
+          "descripcion": "Explorando la biblioteca, encuentras un libro que parece llamarte. Sus páginas hablan de 'ventus', el viento.",
+          "tipo": "mision",
+          "objetivo": "leer_libro",
+          "evento_obligatorio": {
+            "tipo": "dialogo",
+            "texto": "El libro susurra: 'El viento no se controla, se guía. Aprende 'ventus' para moverte como el aire.'",
+            "recompensa": {"palabra": "ventus"}
+          },
+          "recompensa": {"exp": 15}
+        }
+      ],
+      "epilogo": {
+        "texto": "Al caer la noche, Kael se sienta a tu lado. 'No está mal para un principiante. Mañana hablaremos de la velocidad.'",
+        "revelacion": "Te cuenta que Lyra, su amiga, murió en la guerra por usar un hechizo demasiado lento. 'No dejes que te pase lo mismo. La velocidad puede ser la diferencia entre la vida y la muerte.'"
+      }
+    },
+    {
+      "numero": 2,
+      "titulo": "El eco del tiempo",
+      "prologo": {
+        "texto": "Kael dibuja dos círculos en el aire. 'No solo importa la fuerza, también la velocidad. 'velox' acelera tu cántico, te permite actuar antes. 'tardus' lo ralentiza, pero ahorra energía.'\nLanza dos bolas de hielo: una rápida, otra lenta. 'La diferencia puede salvarte la vida.'",
+        "palabra_nueva": ["velox", "tardus"],
+        "revelacion": "Kael muestra una cicatriz en la mano. 'Fui demasiado lento una vez. Perdí a mi mejor amigo. No cometas mi error.'"
+      },
+      "episodios": [
+        {
+          "nombre": "Carrera contra el reloj",
+          "descripcion": "Debes derrotar a un Esqueleto Temporal antes de que active su trampa de tiempo. Usa 'gelum velox' para ganar velocidad.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate_con_condicion",
+            "enemigo_id": "esqueleto_temporal",
+            "condicion": "usar_hechizo_antes_del_turno_3",
+            "dialogo_inicio": "El esqueleto ríe. 'El tiempo está de mi lado. ¿Podrás alcanzarme?'",
+            "dialogo_fallo": "La trampa se activa y el esqueleto se fortalece. Ahora es más rápido y resistente.",
+            "dialogo_exito": "Tu velocidad lo toma por sorpresa. ¡Victoria!"
+          },
+          "eventos_libres": ["estudiar", "pasear", "entrenar"],
+          "recompensa": {"exp": 40, "objeto": "amuleto_velocidad"}
+        },
+        {
+          "nombre": "El eco de la guerra",
+          "descripcion": "Una visión del pasado de Kael aparece. Debes ayudarlo a superar su trauma.",
+          "tipo": "decision",
+          "evento_obligatorio": {
+            "tipo": "dialogo_con_decision",
+            "texto": "Kael tiembla. 'Veo a Lyra... se está muriendo. ¿Qué hago?'",
+            "opciones": [
+              {"texto": "Usar 'sano' para curarla (si la conoces)", "efecto": "aumentar_comprension", "valor": 1, "resultado": "Kael llora. 'No pude salvarla entonces, pero tú me diste esperanza.'"},
+              {"texto": "Usar 'tempus' para retroceder el tiempo (si la conoces)", "efecto": "aprender_palabra", "palabra": "tempus", "resultado": "El tiempo se detiene. Kael te mira asombrado. '¡Eso es imposible! ¿Quién eres?'"},
+              {"texto": "Abrazar a Kael", "efecto": "aumentar_comprension", "valor": 0.5, "resultado": "Kael se calma. 'Gracias... necesitaba esto.'"}
+            ]
+          },
+          "recompensa": {"exp": 60, "comprension": 0.5}
+        },
+        {
+          "nombre": "La trampa del tiempo",
+          "descripcion": "Un grupo de estudiantes quedó atrapado en un bucle temporal. Usa 'tardus' para ralentizar el hechizo y liberarlos.",
+          "tipo": "mision",
+          "objetivo": "usar_cantico",
+          "cantico_requerido": "tardus",
+          "evento_obligatorio": {
+            "tipo": "dialogo",
+            "texto": "Los estudiantes te agradecen. '¡Eres un héroe! Toma esto como recompensa.'"
+          },
+          "recompensa": {"exp": 30, "objeto": "pocion_tiempo"}
+        }
+      ],
+      "epilogo": {
+        "texto": "Kael se despide. 'Has visto lo peor de mí. Gracias por no juzgarme.'",
+        "revelacion": "Una carta anónima advierte: 'La Orden del Silencio busca revivir a los dioses caídos. El solsticio se acerca. Prepárate.'"
+      }
+    },
+    {
+      "numero": 3,
+      "titulo": "La forma del sacrificio",
+      "prologo": {
+        "texto": "Kael dibuja un glifo en el suelo. 'La forma define la intención. 'globo' expande el hechizo en área. 'sagitta' lo perfora. 'clipeus' protege. 'corona' te rodea. 'annulus' daña y cura.'\nTrazas el glifo con tu dedo. Sientes el poder fluir.",
+        "palabra_nueva": ["globo", "sagitta", "clipeus", "annulus"],
+        "revelacion": "Kael sostiene un anillo roto. 'Perteneció a Lyra. Murió porque usé 'corona' en lugar de 'clipeus'. La forma equivocada cuesta vidas.'"
+      },
+      "episodios": [
+        {
+          "nombre": "El muro de las lamentaciones",
+          "descripcion": "Protege a un grupo de estudiantes de un ataque sorpresa usando 'clipeus' en área.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate_multiples",
+            "enemigos": ["esqueleto_guardián", "esqueleto_guardián", "mago_enmascarado"],
+            "condicion_especial": "proteger_aliados",
+            "dialogo_inicio": "¡Los esqueletos atacan a los estudiantes! Usa 'clipeus' para protegerlos.",
+            "dialogo_victoria": "Los estudiantes están a salvo. '¡Gracias, héroe!'"
+          },
+          "eventos_libres": ["estudiar", "pasear", "entrenar"],
+          "recompensa": {"exp": 70, "objeto": "escudo_protector"}
+        },
+        {
+          "nombre": "El anillo de sangre",
+          "descripcion": "Derrota a un Golem de Piedra usando 'annulus' para curarte mientras peleas.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate",
+            "enemigo_id": "golem_piedra",
+            "dialogo_inicio": "El golem te aplasta. Usa 'annulus' para drenar su vida y recuperarte.",
+            "dialogo_victoria": "El golem se desmorona. Deja caer un anillo mágico."
+          },
+          "recompensa": {"objeto": "anillo_vida", "exp": 80}
+        },
+        {
+          "nombre": "El sacrificio de Lyra",
+          "descripcion": "Una invocación fallida de un estudiante libera a un demonio menor. Debes detenerlo con 'sagitta'.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate",
+            "enemigo_id": "demonio_sombras",
+            "dialogo_inicio": "¡El demonio ataca a los inocentes! Usa 'sagitta' para perforar su defensa oscura.",
+            "dialogo_victoria": "El demonio se disipa. En su lugar, encuentras una gema negra."
+          },
+          "recompensa": {"palabra": "letalis", "exp": 90, "objeto": "gema_oscura"}
+        }
+      ],
+      "epilogo": {
+        "texto": "Kael te abraza. 'Hoy salvaste vidas. Estoy orgulloso de ti.'",
+        "revelacion": "Descubres que la Orden del Silencio planea invocar a 'Mors', la muerte encarnada, en el próximo solsticio. Solo tienes tres días."
+      }
+    },
+    {
+      "numero": 4,
+      "titulo": "Luz y sombra",
+      "prologo": {
+        "texto": "Kael apaga las luces. 'La magia no es blanca ni negra. 'lux' ciega, 'umbra' drena vida. Ambas son herramientas.'\nEnciende una luz y una sombra simultáneamente. 'El equilibrio es la clave. Hoy aprenderás a dominar ambos extremos.'",
+        "palabra_nueva": ["lux", "umbra", "centi"],
+        "revelacion": "En la penumbra, Kael susurra: 'Yo fui el Mago Carmesí. Usé la oscuridad para matar. Pero tú puedes redimir ese poder. No dejes que la sombra te consuma.'"
+      },
+      "episodios": [
+        {
+          "nombre": "El torneo de la luz",
+          "descripcion": "Participa en un torneo mágico. Cada ronda exige un elemento diferente.",
+          "tipo": "torneo",
+          "rondas": [
+            {"enemigo": "estudiante_fuego", "elemento_requerido": "lux"},
+            {"enemigo": "esqueleto_guardián", "elemento_requerido": "umbra"},
+            {"enemigo": "mago_enmascarado", "elemento_requerido": "lux"}
+          ],
+          "evento_obligatorio": {
+            "tipo": "combate_secuencial"
+          },
+          "recompensa": {"objeto": "cetro_luz", "exp": 120}
+        },
+        {
+          "nombre": "La sombra interior",
+          "descripcion": "Enfréntate a tu propia sombra, que replica tus cánticos. Usa 'umbra' para drenar su vida.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate",
+            "enemigo_id": "sombra_jugador",
+            "dialogo_inicio": "Tu reflejo oscuro sonríe. '¿Crees que puedes vencerme? Yo soy tú, pero sin piedad.'",
+            "dialogo_victoria": "La sombra se desvanece. Sientes que has ganado control sobre tu lado oscuro."
+          },
+          "recompensa": {"palabra": "perditio", "exp": 140}
+        },
+        {
+          "nombre": "La infusión del arma",
+          "descripcion": "Forja una nueva arma infundida con 'centi'. Debes elegir entre fuego, hielo o rayo.",
+          "tipo": "decision",
+          "evento_obligatorio": {
+            "tipo": "dialogo_con_decision",
+            "texto": "El herrero te ofrece tres piedras elementales. ¿Cuál eliges?",
+            "opciones": [
+              {"texto": "Piedra de fuego", "efecto": "mejorar_arma", "elemento": "fuego", "dano_extra": 8, "resultado": "Tu espada arde con llamas eternas. El fuego purifica."},
+              {"texto": "Piedra de hielo", "efecto": "mejorar_arma", "elemento": "hielo", "dano_extra": 6, "resultado": "El filo de tu espada congela al enemigo. La escarcha protege."},
+              {"texto": "Piedra de rayo", "efecto": "mejorar_arma", "elemento": "rayo", "dano_extra": 10, "resultado": "Tu espada chisporrotea con electricidad. El rayo aniquila."}
+            ]
+          },
+          "recompensa": {"exp": 50}
+        },
+        {
+          "nombre": "La catedral de la luz",
+          "descripcion": "Una catedral sagrada ha sido profanada por sombras. Purifícala con 'lux'.",
+          "tipo": "mision",
+          "objetivo": "usar_cantico",
+          "cantico_requerido": "lux",
+          "evento_obligatorio": {
+            "tipo": "dialogo",
+            "texto": "La luz regresa a la catedral. Un monje te da una bendición."
+          },
+          "recompensa": {"exp": 60, "objeto": "bendicion_luz"}
+        }
+      ],
+      "epilogo": {
+        "texto": "Kael te mira con respeto. 'Has abrazado la oscuridad sin perder la luz. Eres más fuerte que yo.'",
+        "revelacion": "Recibes una carta de un tal 'Elder', que dice: 'La invocación de Mors se adelanta. Ven a la Cripta Olvidada al anochecer. No traigas a Kael. Es una trampa.'"
+      }
+    },
+    {
+      "numero": 5,
+      "titulo": "El precio del poder",
+      "prologo": {
+        "texto": "Kael muestra un pergamino manchado de sangre. 'Existen palabras que no deberían pronunciarse. 'nex' es una de ellas. También 'letalis' y 'exitium'.\n'Estas palabras exigen un alto costo: tu propia vida, tu cordura. Hoy te hablaré de 'dual' para combinar elementos, y de 'maximus' para desatar el máximo potencial.'",
+        "palabra_nueva": ["dual", "maximus"],
+        "revelacion": "Kael se quita la camisa, mostrando una cicatriz negra que late. 'Usé 'nex' una vez... y esto es lo que queda. Maldición permanente. No cometas mi error.'"
+      },
+      "episodios": [
+        {
+          "nombre": "La combinación letal",
+          "descripcion": "Derrota a un Espectro de la Muerte usando 'umbra letalis'.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate",
+            "enemigo_id": "espectro_muerte",
+            "dialogo_inicio": "El espectro ríe. '¿Usarás 'nex'? Pagarás el precio.'",
+            "condicion_especial": "si_usas_nex_penalizacion",
+            "dialogo_victoria": "El espectro se desvanece. Sientes una maldición pesar sobre ti."
+          },
+          "recompensa": {"exp": 180, "objeto": "gema_maldita"}
+        },
+        {
+          "nombre": "El dios olvidado",
+          "descripcion": "Investiga las ruinas para encontrar una invocación prohibida: 'aeternus tempus specialis'.",
+          "tipo": "mision",
+          "objetivo": "encontrar_inscripcion",
+          "pistas": [
+            "Busca en la biblioteca el libro 'Cronos y el tiempo'",
+            "Pregunta al guardián de la cripta",
+            "Resuelve el acertijo del reloj de arena"
+          ],
+          "evento_obligatorio": {
+            "tipo": "dialogo",
+            "texto": "Encuentras la inscripción: 'Quien invoque a Cronos pagará con su tiempo.' La runa brilla y aprendes 'aeternus tempus'."
+          },
+          "recompensa": {"palabra": "tempus", "exp": 150}
+        },
+        {
+          "nombre": "El desafío del arcángel",
+          "descripcion": "Una leyenda habla de un arcángel que desafía a los magos más fuertes. Encuentra su templo y demuestra tu poder.",
+          "tipo": "aventura",
+          "evento_obligatorio": {
+            "tipo": "navegacion",
+            "destino": "Templo del Arcángel"
+          },
+          "recompensa": {"exp": 300}
+        },
+        {
+          "nombre": "El sacrificio de un aliado",
+          "descripcion": "Lyra, tu amiga, está gravemente herida. Tienes la opción de usar 'deus' para salvarla, pero perderás todo tu MP permanentemente en esta batalla.",
+          "tipo": "decision",
+          "evento_obligatorio": {
+            "tipo": "dialogo_con_decision",
+            "texto": "Lyra yace inconsciente. Su respiración es débil. ¿Qué haces?",
+            "opciones": [
+              {"texto": "Usar 'sano' (curación normal)", "efecto": "lyra_muere", "resultado": "No es suficiente. Lyra muere en tus brazos. Kael te consuela, pero su mirada está rota. 'No pudiste salvarla... como yo no pude.'"},
+              {"texto": "Usar 'deus' (sacrificio total)", "efecto": "salvar_lyra", "resultado": "Tu MP se vacía, pero Lyra revive. 'Lo hiciste... gracias.' Ganas una bendición permanente, pero tu poder se resiente."}
+            ]
+          },
+          "recompensa": {"exp": 100}
+        },
+        {
+          "nombre": "La torre del mago loco",
+          "descripcion": "Un mago excéntrico te ofrece un trato: 'Dame 'fortis' y te daré 'potente'.",
+          "tipo": "decision",
+          "evento_obligatorio": {
+            "tipo": "dialogo_con_decision",
+            "texto": "El mago ríe maníacamente. '¿Aceptas el intercambio?'",
+            "opciones": [
+              {"texto": "Aceptar", "efecto": "intercambiar_palabra", "dar": "fortis", "recibir": "potente", "resultado": "Aprendes 'potente', pero olvidas 'fortis'."},
+              {"texto": "Rechazar", "efecto": "nada", "resultado": "El mago se encoge de hombros. 'Como quieras.'"}
+            ]
+          },
+          "recompensa": {"exp": 40}
+        }
+      ],
+      "epilogo": {
+        "texto": "Kael no puede mirarte a los ojos. 'Has hecho lo que yo no pude. Eres un verdadero héroe.'",
+        "revelacion": "Una sombra te sigue. Es un emisario de la Orden del Silencio: 'Tu poder nos interesa. Únete a nosotros o muere. Tienes hasta el solsticio para decidir.'"
+      }
+    },
+    {
+      "numero": 6,
+      "titulo": "La intervención divina",
+      "prologo": {
+        "texto": "Kael respira hondo. 'Hay una palabra que contrarresta la maldición: 'deus'. Es el modificador divino, que puede purificarte pero te dejará sin MP.'\n'También existe 'persistente' para alargar los efectos. Hoy te enseño 'deus' y 'persistente'. Úsalos con cautela.'",
+        "palabra_nueva": ["deus", "persistente"],
+        "revelacion": "Kael sonríe con tristeza. 'Lyra, mi amiga, usó 'deus' para salvarme la vida. Perdió su magia para siempre. Por eso debo protegerte.'"
+      },
+      "episodios": [
+        {
+          "nombre": "El asedio de la Orden",
+          "descripcion": "La Orden del Silencio ataca la academia. Defiéndela con tus aliados.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate_multiples",
+            "enemigos": ["mago_enmascarado", "demonio_sombras", "espectro_muerte"],
+            "dialogo_inicio": "¡La academia arde! Las sombras invaden cada rincón. ¡Defiéndela!",
+            "dialogo_victoria": "La academia está a salvo, pero las pérdidas son muchas."
+          },
+          "recompensa": {"exp": 250, "objeto": "llave_cripta"}
+        },
+        {
+          "nombre": "La verdad detrás del velo",
+          "descripcion": "Interroga a un prisionero de la Orden. Decide si liberarlo o ejecutarlo.",
+          "tipo": "decision",
+          "evento_obligatorio": {
+            "tipo": "dialogo_con_decision",
+            "texto": "El mago enmascarado suplica: 'Te contaré todo si me dejas ir. La Orden quiere invocar a 'Mors' mañana al amanecer.'",
+            "opciones": [
+              {"texto": "Liberarlo", "efecto": "recibir_info_completa", "resultado": "Te revela la ubicación del altar de invocación y las debilidades de los invocadores."},
+              {"texto": "Ejecutarlo", "efecto": "perder_info", "resultado": "Muere sin hablar. Tendrás que investigar por tu cuenta. El tiempo se acaba."}
+            ]
+          },
+          "recompensa": {"exp": 80}
+        },
+        {
+          "nombre": "La invocación del arcángel",
+          "descripcion": "Para contrarrestar a Mors, debes invocar a un arcángel usando 'sacro caos specialis'.",
+          "tipo": "mision",
+          "objetivo": "reunir_ingredientes",
+          "ingredientes": ["pluma_de_fenix", "corona_de_luz", "gema_sagrada"],
+          "evento_obligatorio": {
+            "tipo": "busqueda"
+          },
+          "recompensa": {"invocacion": "Arcángel Miguel", "exp": 350}
+        },
+        {
+          "nombre": "El señor del tiempo",
+          "descripcion": "Se rumorea que Cronos, el dios del tiempo, acepta desafíos. Encuentra su cámara y enfréntalo.",
+          "tipo": "aventura",
+          "evento_obligatorio": {
+            "tipo": "navegacion",
+            "destino": "Cámara del Tiempo"
+          },
+          "recompensa": {"exp": 350}
+        },
+        {
+          "nombre": "El pacto con la sombra",
+          "descripcion": "Una entidad oscura te ofrece poder a cambio de tu humanidad. ¿Aceptas?",
+          "tipo": "decision",
+          "evento_obligatorio": {
+            "tipo": "dialogo_con_decision",
+            "texto": "Una voz grave resuena: 'Te daré 'perditio' y 'mors', pero perderás para siempre tu capacidad de sentir empatía. ¿Aceptas?'",
+            "opciones": [
+              {"texto": "Aceptar", "efecto": "aprender_palabra", "palabra": "perditio", "costo": {"cordura": -50}, "resultado": "Sientes un vacío en tu pecho. El poder fluye, pero algo se ha roto dentro de ti."},
+              {"texto": "Rechazar", "efecto": "nada", "resultado": "La voz se disipa. 'Lástima... el poder te habría hecho invencible.'"}
+            ]
+          },
+          "recompensa": {"exp": 100}
+        }
+      ],
+      "epilogo": {
+        "texto": "Kael te abraza. 'Mañana será el día final. Prepárate. Pase lo que pase, estoy orgulloso de ti.'",
+        "revelacion": "Un sueño te muestra a 'Mors' devorando el mundo. Despiertas sudando. En tu mano hay una runa negra que no estaba antes."
+      }
+    },
+    {
+      "numero": 7,
+      "titulo": "El último suspiro",
+      "prologo": {
+        "texto": "Kael se sienta frente a ti. 'Ha llegado el momento. La Orden del Silencio invocará a Mors al amanecer. Debes detenerlos.'\n'Sé que has aprendido 'nex', 'letalis' y 'exitium'. Si es necesario, úsalos. Pero recuerda: el poder tiene un precio.'",
+        "palabra_nueva": ["nex", "letalis", "exitium"],
+        "revelacion": "Kael te entrega su anillo. 'Perteneció a Lyra. Que te proteja. Y si no vuelves... siempre te recordaré.'"
+      },
+      "episodios": [
+        {
+          "nombre": "El asalto a la fortaleza",
+          "descripcion": "Lucha contra oleadas de enemigos mientras avanzas hacia el altar.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate_oleadas",
+            "oleadas": [
+              {"enemigos": ["esqueleto_guardián", "esqueleto_guardián"]},
+              {"enemigos": ["mago_enmascarado", "demonio_sombras"]},
+              {"enemigos": ["espectro_muerte", "espectro_muerte", "mago_enmascarado"]},
+              {"enemigos": ["invocador_sangre", "invocador_sombra", "invocador_alma"]}
+            ]
+          },
+          "recompensa": {"exp": 500}
+        },
+        {
+          "nombre": "El altar de la muerte",
+          "descripcion": "Enfréntate a los tres invocadores principales mientras intentan traer a Mors.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate_multiples",
+            "enemigos": ["invocador_sangre", "invocador_sombra", "invocador_alma"],
+            "dialogo_inicio": "¡Detengan el ritual! Los invocadores canalizan energía oscura hacia el altar.",
+            "dialogo_victoria": "El ritual se detiene, pero es demasiado tarde. Una sombra gigante emerge del altar."
+          },
+          "recompensa": {"exp": 600}
+        },
+        {
+          "nombre": "El nacimiento de Mors",
+          "descripcion": "A pesar de tus esfuerzos, Mors emerge. Pelea contra la muerte encarnada.",
+          "tipo": "combate",
+          "evento_obligatorio": {
+            "tipo": "combate",
+            "enemigo_id": "mors_encarnada",
+            "dialogo_inicio": "Un vacío devora la luz. Mors habla: 'Soy el final de todo. ¿Lucharás contra la inexistencia?'",
+            "dialogo_victoria": "Mors se tambalea. 'Imposible... un mortal...'"
+          },
+          "recompensa": {"exp": 1000, "logro": "asesino_de_dioses"}
+        },
+        {
+          "nombre": "El último suspiro",
+          "descripcion": "Mors está débil, pero está a punto de absorber el alma de Kael. Tienes una última oportunidad: usar 'nex letalis exitium' para aniquilarlo, pero pagarás un precio eterno.",
+          "tipo": "decision",
+          "evento_obligatorio": {
+            "tipo": "dialogo_con_decision",
+            "texto": "Kael grita: '¡Hazlo! ¡Acaba con él! No importa mi vida. ¡El mundo lo vale!'",
+            "opciones": [
+              {"texto": "Usar 'nex letalis exitium'", "efecto": "final_heroico", "resultado": "Mors es destruido, pero Kael muere. Te conviertes en leyenda, pero cargas con su muerte para siempre. El mundo te aclama, pero tu corazón está vacío."},
+              {"texto": "Buscar otra forma", "efecto": "final_sacrificio_propio", "resultado": "Te arrojas al vacío con Mors. El mundo se salva, pero desapareces. Kael te llora. Una estatua en tu honor se erige en la academia."},
+              {"texto": "Usar 'deus' para purificar a Mors", "efecto": "final_redencion", "resultado": "Mors se redime y se convierte en un ángel. Kael vive. Te conviertes en el nuevo director de la academia. La paz reina."}
+            ]
+          },
+          "recompensa": {"exp": 2000}
+        }
+      ],
+      "epilogo": {
+        "texto": "El sol brilla sobre las ruinas. La academia se reconstruye. Tu nombre queda grabado en la historia para siempre.",
+        "revelacion": "Dependiendo de tu decisión, los finales varían: desde convertirte en una leyenda solitaria hasta gobernar la academia junto a Kael, o incluso convertirte en un espíritu errante que protege el mundo."
+      }
+    }
+  ]
+}
